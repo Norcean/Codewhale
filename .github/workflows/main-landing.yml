@@ -72,6 +72,10 @@ jobs:
           python3 scripts/check-bare-git.py
 
       - name: Website generated facts and routes
+        # Forks copy the main branch only, so the release tags that the baseline
+        # checks verify against are absent here; upstream still runs them strict.
+        env:
+          CODEWHALE_ALLOW_SHALLOW_CHECKOUT: "1"
         run: |
           set -euo pipefail
           node web/scripts/check-facts.mjs
